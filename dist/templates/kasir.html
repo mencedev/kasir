@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TOKOKU</title>
+  <style>
+    /* Body */
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  margin: 24px;
+  background: linear-gradient(135deg, #ffe4e1, #e0ffff, #fffacd);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Profil kasir */
+.profil {
+  background: #e6e6fa;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.profil img {
+  border-radius: 12px;
+  width: 60px;
+}
+.profil h2 {
+  margin: 0;
+  color: #4b0082;
+}
+.profil a {
+  margin-left: auto;
+  background: #ffb6c1;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #4b0082;
+  font-weight: bold;
+}
+
+/* Layout utama */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card */
+.card {
+  background: #fff0f5;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+}
+
+/* Judul */
+h1 {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  text-align: center;
+  color: #ff69b4;
+  text-shadow: 2px 2px #fff;
+}
+
+/* Form */
+label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: 600;
+  color: #6a5acd;
+}
+select, input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #d8bfd8;
+  border-radius: 12px;
+  background: #faf0e6;
+}
+#qtyInput {
+  height: 48px;
+  box-sizing: border-box;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 16px;
+}
+
+/* Tombol */
+button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.primary {
+  background: #ffb6c1;
+  color: #4b0082;
+}
+.danger {
+  background: #ff6347;
+  color: #fff;
+}
+.ghost {
+  background: #add8e6;
+  color: #00008b;
+}
+
+/* Info tambahan */
+.muted {
+  color: #5b6475;
+  font-size: 14px;
+  background: #f0fff0;
+  padding: 8px;
+  border-radius: 10px;
+}
+pre {
+  background: #ffe4b5;
+  color: #333;
+  padding: 12px;
+  border-radius: 12px;
+  overflow: auto;
+  font-family: 'Courier New', monospace;
+}
+
+/* Output */
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+}
+.line b {
+  white-space: nowrap;
+  color: #2e8b57;
+}
+.warn {
+  color: #ff4500;
+  font-weight: 700;
+}
+
+/* Modal Struk */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+.modal-content {
+  background: #fff0f5;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Header Struk */
+.store-header {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #4b0082;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.store-sub {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+/* Cetak Struk */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #finalBill, #finalBill * {
+    visibility: visible;
+  }
+  #finalBill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+  </style>
+</head>
+<body>
+    <div class="profil">
+        <img id="kasir-foto" src="static/default.png" />
+        <h2 id="kasir-nama">Kasir</h2>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+    <h1>KASIR</h1>
+
+    <div class="wrap">
+        <div class="card">
+            <h3>Input</h3>
+            <label for="itemSelect">Pilih Item</label>
+            <select id="itemSelect"></select>
+            
+            <label for="qtyInput">Qty</label>
+            <input type="number" id="qtyInput" value="1" />
+            
+            <label for="memberSelect">Membership Pembeli</label>
+            <select id="memberSelect">
+                <option value="non-member">Non-member</option>
+                <option value="member">Member</option>
+            </select>
+
+            <div class="btn-row">
+                <button class="primary" id="btnAdd">Tambah ke Keranjang</button>
+                <button class="ghost" id="btnCalc">Hitung Total</button>
+                <button class="danger" id="btnReset">Reset</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Keranjang</h3>
+            <pre id="cartView">(Keranjang kosong)</pre>
+            
+            <h3>Hasil</h3>
+            <div class="line"><span>Subtotal</span><b id="subOut">Rp0</b></div>
+            <div class="line"><span>Diskon</span><b id="discOut">0% (Rp0)</b></div>
+            <div class="line"><span>Pajak</span><b id="taxOut">Rp0</b></div>
+            <hr>
+            <div class="line"><span><b>TOTAL</b></span><b id="totalOut">Rp0</b></div>
+            
+            <button id="btnShowStruk" class="primary" style="display: none; width: 100%; margin-top: 15px; background-color: #6a5acd;">
+                🖨️ Cetak Struk (Printer)
+            </button>
+        </div>
+    </div>
+
+    <div id="finalBill" style="display: none;">
+        <div style="text-align: center; font-family: monospace; padding: 20px;">
+            <h2>TOKOKU</h2>
+            <p>Kasir: <span id="st-kasir"></span></p>
+            <p id="st-tanggal"></p>
+            <p>-------------------------------</p>
+            <pre id="billText" style="text-align: left; display: inline-block;"></pre>
+            <p>-------------------------------</p>
+            <p>Terima kasih 💖</p>
+        </div>
+    </div>
+
+  <!-- Script -->
+<script type="text/javascript" src="/eel.js"></script>
+<script>
+    const TAX_RATE = 0.11;
+    const ITEMS = [
+        { name: "Beras 5kg", price: 65000 }, { name: "Mie Instan (5 pcs)", price: 12000 },
+        { name: "Minyak Goreng 1L", price: 18000 }, { name: "Sabun Mandi", price: 9000 },
+        { name: "Sampo Botol", price: 15000 }, { name: "Pasta Gigi", price: 8000 },
+        { name: "Air Mineral Galon", price: 17000 }, { name: "Teh Botol", price: 5000 },
+        { name: "Kopi Sachet (10 pcs)", price: 14000 }, { name: "Biskuit Kaleng", price: 25000 },
+        { name: "Coklat Batang", price: 10000 }, { name: "Keripik Kentang", price: 12000 },
+        { name: "Popok Bayi (10 pcs)", price: 40000 }, { name: "Susu Formula 400g", price: 85000 }
+    ];
+    let cart = [];
+
+    function rupiah(n) { return "Rp" + Math.round(n).toLocaleString("id-ID"); }
+
+    // PERBAIKAN LOGIKA DISKON
+    function calculateBill(cartData, memberType) {
+        let subtotal = cartData.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        let discRate = 0;
+
+        // Cek jika subtotal mencapai 100rb
+        if (subtotal >= 100000) {
+            // Kita paksa memberType menjadi huruf kecil agar cocok dengan pengecekan
+            if (memberType.toLowerCase() === "member") {
+                discRate = 0.15; // Diskon 15%
+            } else {
+                discRate = 0.07; // Diskon 7%
+            }
+        }
+
+        const discount = subtotal * discRate;
+        const subtotalSetelahDiskon = subtotal - discount;
+        const tax = subtotalSetelahDiskon * TAX_RATE;
+        const total = subtotalSetelahDiskon + tax;
+
+        return { subtotal, discRate, discount, tax, total };
+    }
+
+    function init() {
+        const itemSelect = document.getElementById("itemSelect");
+        const btnShowStruk = document.getElementById("btnShowStruk");
+
+        itemSelect.innerHTML = ITEMS.map((item, i) => `<option value="${i}">${item.name} - ${rupiah(item.price)}</option>`).join("");
+
+        document.getElementById("btnAdd").onclick = () => {
+            const qty = parseInt(document.getElementById("qtyInput").value) || 0;
+            if (qty < 1) return alert("Qty minimal 1");
+            const item = ITEMS[itemSelect.value];
+            const exists = cart.find(it => it.name === item.name);
+            if (exists) exists.qty += qty; else cart.push({ ...item, qty });
+            
+            document.getElementById("cartView").textContent = cart.map((it, i) => `${i + 1}. ${it.name} x${it.qty} = ${rupiah(it.price * it.qty)}`).join("\n");
+            btnShowStruk.style.display = "none"; 
+        };
+
+        document.getElementById("btnCalc").onclick = () => {
+            if (cart.length === 0) return alert("Keranjang kosong!");
+            const memberValue = document.getElementById("memberSelect").value;
+            const bill = calculateBill(cart, memberValue);
+            
+            document.getElementById("subOut").textContent = rupiah(bill.subtotal);
+            document.getElementById("discOut").textContent = `${Math.round(bill.discRate * 100)}% (${rupiah(bill.discount)})`;
+            document.getElementById("taxOut").textContent = rupiah(bill.tax);
+            document.getElementById("totalOut").textContent = rupiah(bill.total);
+            btnShowStruk.style.display = "block";
+        };
+
+        btnShowStruk.onclick = () => {
+            const bill = calculateBill(cart, document.getElementById("memberSelect").value);
+            const kasir = document.getElementById("kasir-nama").innerText;
+            
+            document.getElementById("st-kasir").innerText = kasir;
+            document.getElementById("st-tanggal").innerText = new Date().toLocaleString("id-ID");
+            
+            const lines = [
+                `Subtotal  : ${rupiah(bill.subtotal)}`,
+                `Diskon    : ${rupiah(bill.discount)} (${Math.round(bill.discRate * 100)}%)`,
+                `Pajak 11% : ${rupiah(bill.tax)}`,
+                `-----------------------------`,
+                `TOTAL     : ${rupiah(bill.total)}`
+            ];
+            document.getElementById("billText").textContent = lines.join("\n");
+
+            const strukArea = document.getElementById("finalBill");
+            strukArea.style.display = "block";
+            window.print();
+            strukArea.style.display = "none";
+        };
+
+        document.getElementById("btnReset").onclick = () => {
+            cart = [];
+            document.getElementById("cartView").textContent = "(Keranjang kosong)";
+            document.getElementById("subOut").textContent = "Rp0";
+            document.getElementById("discOut").textContent = "0% (Rp0)";
+            document.getElementById("taxOut").textContent = "Rp0";
+            document.getElementById("totalOut").textContent = "Rp0";
+            btnShowStruk.style.display = "none";
+        };
+    }
+
+    window.onload = async function() {
+        init();
+        try {
+            let user = await eel.get_user()();
+            if(user) {
+                document.getElementById("kasir-foto").src = "static/" + user.foto;
+                document.getElementById("kasir-nama").innerText = user.nama;
+            }
+        } catch (e) { console.error(e); }
+    };
+
+    function logout() { window.location.href = "login.html"; }
+</script>
+</html>

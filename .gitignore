@@ -1,0 +1,6 @@
+dist/app/_internal/
+dist/app.exe
+*.exe
+
+__pycache__/
+*.pyc

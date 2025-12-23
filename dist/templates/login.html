@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Login Karyawan Kasir</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ffe4e1, #e0ffff, #fffacd);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    h1 { color: #ff69b4; text-shadow: 2px 2px #fff; }
+    .login-box {
+      background: #fff0f5;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      text-align: center;
+    }
+    input {
+      display: block;
+      width: 250px;
+      margin: 10px auto;
+      padding: 10px;
+      border: 2px solid #d8bfd8;
+      border-radius: 10px;
+      background: #faf0e6;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #ffb6c1;
+      color: #4b0082;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    p { font-size: 14px; color: #4b0082; }
+    .error { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>✨ Selamat Datang di Aplikasi Kasir ✨</h1>
+  <div class="login-box">
+  <p>Login Karyawan Kasir</p>
+
+  <!-- Input login -->
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password (3 angka)">
+  <button onclick="doLogin()">Login</button>
+
+  <!-- Pesan error -->
+  <p id="errorMsg" style="color:red"></p>
+
+  <!-- Info user (foto + nama panggilan) -->
+  <div id="user-info" style="margin-top:20px; display:none;">
+    <img id="user-foto" src="" alt="Foto User" width="100" style="border-radius:50%;"><br>
+    <h3 id="user-nama"></h3>
+  </div>
+</div>
+  <!-- Script Eel -->
+  <script type="text/javascript" src="/eel.js"></script>
+  <script type="text/javascript" src="/eel.js"></script>
+<script>
+  async function doLogin() {
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+    let success = await eel.login(u, p)();
+    if (success) {
+      let user = await eel.get_user()();
+      // tampilkan foto + nama panggilan
+      document.getElementById("user-info").style.display = "block";
+      document.getElementById("user-foto").src = "static/" + user.foto;
+      document.getElementById("user-nama").innerText = "Halo, " + user.nama;
+      // lalu pindah ke kasir
+      setTimeout(() => { window.location.href = "kasir.html"; }, 1500);
+    } else {
+      document.getElementById("errorMsg").innerText = "Username atau password salah!";
+    }
+  }
+</script>
+</body>
+</html>
